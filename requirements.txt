@@ -1,0 +1,44 @@
+# requirements.txt — explained
+
+opencv-python==4.10.0.84
+# The core library for reading video files, decoding frames,
+# and drawing debug overlays. Think of it as the "filesystem API"
+# for video — it handles codec decoding so you don't have to.
+
+numpy==1.26.4
+# Every frame from OpenCV is a NumPy array.
+# Shape (1080, 1920, 3) = height × width × [R,G,B channels].
+# All our coordinate math (zone detection, centroid calculation)
+# uses NumPy operations.
+
+ultralytics==8.2.0
+# The official YOLOv8 package. Wraps the model, preprocessing,
+# and postprocessing into one clean API. We'll use this in Session 2.
+
+supervision==0.21.0
+# Built on top of YOLO results. Provides ByteTrack integration,
+# zone polygon tools, and annotators. Saves us ~500 lines of tracker code.
+
+pydantic==2.7.0
+# Data validation library. We define our event schema as a Pydantic model,
+# and it auto-validates every event before emission. If visitor_id is
+# missing, it raises an error immediately rather than writing corrupt data.
+
+jsonlines==4.0.0
+# Helper for writing .jsonl files (one JSON object per line).
+# The event stream format required by the challenge.
+
+python-dotenv==1.0.1
+# Loads .env files into environment variables.
+# Store IDs, camera IDs, file paths — all configurable without
+# touching code.
+
+loguru==0.7.2
+# Production-grade logging. Unlike Python's built-in logging,
+# Loguru gives structured output, auto-rotation, and coloured
+# console output with one line of setup. Required for Part C scoring.
+
+pytest==8.2.0
+pytest-cov==5.0.0
+# Test runner + coverage measurement. Part C requires >70% coverage.
+# pytest-cov generates the coverage report automatically.
